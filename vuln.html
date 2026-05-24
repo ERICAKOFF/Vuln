@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Cybersecurity Capstone Training Site</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef2f5;
+margin:30px;
+}
+
+header{
+background:#1e3a5f;
+color:white;
+padding:20px;
+border-radius:10px;
+}
+
+section{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+border-left:6px solid #1e88e5;
+}
+
+.warning{
+background:#fff3cd;
+padding:10px;
+border-left:5px solid orange;
+margin-bottom:15px;
+}
+
+.output{
+background:#f4f4f4;
+padding:10px;
+margin-top:10px;
+min-height:40px;
+}
+
+input,button{
+
+padding:8px;
+margin:5px;
+
+}
+
+pre{
+
+background:black;
+color:#00ff66;
+padding:10px;
+border-radius:5px;
+white-space:pre-wrap;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Cybersecurity Capstone Purposefully Vulnerable Site</h1>
+
+<p>For classroom cybersecurity training only</p>
+
+</header>
+
+
+<!-- Fake Secret -->
+
+<!-- API_KEY=12345-DEMO-ONLY -->
+
+
+<section>
+
+<h2>1. HTML Injection Demo</h2>
+
+<div class="warning">
+
+Vulnerability: Input is inserted directly into page HTML
+
+</div>
+
+<p>Student Test Input:</p>
+
+<pre>
+&lt;h1 style="color:red"&gt;HTML Injection Worked&lt;/h1&gt;
+</pre>
+
+<input id="htmlInput"
+placeholder="Enter HTML">
+
+<button onclick="htmlDemo()">
+
+Submit
+
+</button>
+
+<div class="output"
+id="htmlOutput">
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<h2>2. XSS Demo</h2>
+
+<div class="warning">
+
+Vulnerability: User input is inserted directly into the page using innerHTML
+
+</div>
+
+<p>Student Test Input:</p>
+
+<pre>
+&lt;img src=x onerror="alert('XSS Successful')"&gt;
+</pre>
+
+<input id="xssInput"
+placeholder="Enter XSS">
+
+<button onclick="xssDemo()">
+
+Post
+
+</button>
+
+<div class="output"
+id="xssOutput">
+
+</div>
+
+</section>
+
+
+
+
+<section>
+
+<h2>3. Weak Password Login Demo</h2>
+
+<div class="warning">
+
+Vulnerability: Hard coded credentials
+
+</div>
+
+<p>Student Test Credentials:</p>
+
+<pre>
+
+Username: student
+Password: password123
+
+</pre>
+
+<input id="username"
+placeholder="Username">
+
+<input id="password"
+type="password"
+placeholder="Password">
+
+<button onclick="loginDemo()">
+
+Login
+
+</button>
+
+<div class="output"
+id="loginOutput">
+
+</div>
+
+</section>
+
+
+
+
+<section>
+
+<h2>4. Browser Storage Demo</h2>
+
+<div class="warning">
+
+Vulnerability: Website trusts browser role information
+
+</div>
+
+<p>Instructions:</p>
+
+<pre>
+
+Press F12
+
+Application
+
+Local Storage
+
+Change:
+
+role=student
+
+to:
+
+role=admin
+
+</pre>
+
+<button onclick="setRole()">
+
+Set Student Role
+
+</button>
+
+<button onclick="showRole()">
+
+Show Role
+
+</button>
+
+<div class="output"
+id="roleOutput">
+
+</div>
+
+</section>
+
+
+
+
+<section>
+
+<h2>5. IDOR Demo</h2>
+
+<div class="warning">
+
+Vulnerability: Changing IDs reveals different user information
+
+</div>
+
+<p>Try IDs:</p>
+
+<pre>
+
+1
+2
+3
+
+</pre>
+
+<input id="userId"
+placeholder="Enter User ID">
+
+<button onclick="idorDemo()">
+
+View User
+
+</button>
+
+<div class="output"
+id="idorOutput">
+
+</div>
+
+</section>
+
+
+
+
+<section>
+
+<h2>6. Information Disclosure Demo</h2>
+
+<div class="warning">
+
+Vulnerability: Secrets left in source code
+
+</div>
+
+<p>Instructions:</p>
+
+<pre>
+
+Right Click
+
+View Page Source
+
+Find:
+
+API_KEY
+
+</pre>
+
+</section>
+
+
+
+
+<script>
+
+function htmlDemo(){
+
+let input=
+document.getElementById(
+"htmlInput").value;
+
+document.getElementById(
+"htmlOutput").innerHTML=
+input;
+
+}
+
+
+
+function xssDemo(){
+
+let input=
+document.getElementById(
+"xssInput").value;
+
+document.getElementById(
+"xssOutput").innerHTML +=
+input;
+
+}
+
+
+
+function loginDemo(){
+
+let user=
+document.getElementById(
+"username").value;
+
+let pass=
+document.getElementById(
+"password").value;
+
+
+if(user=="student"
+&&
+pass=="password123")
+
+{
+
+document.getElementById(
+"loginOutput").innerHTML=
+
+"Login Successful";
+
+
+}
+
+else{
+
+document.getElementById(
+"loginOutput").innerHTML=
+
+"Login Failed";
+
+}
+
+}
+
+
+
+function setRole(){
+
+localStorage.setItem(
+"role",
+"student");
+
+}
+
+
+
+function showRole(){
+
+let role=
+localStorage.getItem(
+"role");
+
+document.getElementById(
+"roleOutput").innerHTML=
+
+"Current Role: "
++role;
+
+}
+
+
+
+function idorDemo(){
+
+let id=
+document.getElementById(
+"userId").value;
+
+let users={
+
+"1":"Alice Grade:92",
+
+"2":"Marcus Grade:85",
+
+"3":"Jordan Grade:78"
+
+};
+
+document.getElementById(
+"idorOutput").innerHTML=
+
+users[id] ||
+
+"No User Found";
+
+}
+
+</script>
+
+</body>
+</html>
